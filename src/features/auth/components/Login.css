@@ -1,0 +1,97 @@
+
+.login-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+.loginH1 {
+    font-family: "Borel", cursive;
+    font-size: clamp(28px, 5vw, 36px);
+    letter-spacing: -1px;
+    line-height: 1;
+    color: var(--text-h);
+    margin: 0;
+}
+
+.login-subtitle {
+    font-size: 14px;
+    color: var(--text);
+}
+
+.login-card label {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.login-input {
+    min-width: 0;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    background: var(--bg);
+    color: var(--text-h);
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.login-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+.login-input::placeholder {
+    color: var(--text);
+    opacity: 0.7;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.login-link {
+    color: #7c3aed;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.login-link:hover {
+    text-decoration: underline;
+}
+
+.login-button {
+    background: #7c3aed;
+    color: white;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.login-button:hover {
+    background: #6d28d9;
+}
+
+.login-footer {
+    border-top: 1px solid var(--border);
+    margin-top: 24px;
+    padding-top: 24px;
+    text-align: center;
+    font-size: 14px;
+}
+
+@media (prefers-color-scheme: dark) {
+    .login-link {
+        color: #c084fc;
+    }
+}
