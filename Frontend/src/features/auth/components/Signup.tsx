@@ -5,26 +5,26 @@ import {
 } from "../schemas/SignupSchema";
 import "./Login.css";
 import { Link } from "react-router-dom";
+import axiosinstance from "@/shared/service/Axios";
 
 type SignupInputsError = Partial<
     Record<keyof SignupInputs, string[]>
 >;
 
 function Signup() {
-
     const [errors, setErrors] = useState<SignupInputsError>({});
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
-    const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
 
         const formData = new FormData(e.currentTarget);
         const inputData = {
-            name:formData.get("name"),
-            email:formData.get("email"),
-            password:formData.get("password"),
-            confirmPassword:formData.get("confirmPassword")
+            name: formData.get("name"),
+            email: formData.get("email"),
+            password: formData.get("password"),
+            confirmPassword: formData.get("confirmPassword")
         }
         const parsedResult = signupSchema.safeParse(inputData);
 
@@ -32,7 +32,9 @@ function Signup() {
             setErrors(parsedResult.error.flatten().fieldErrors);
             return;
         }
-        
+        const BaseUrl = await import.meta.env.VITE_ServerBaseURL
+        const res = await axiosinstance.post(`${BaseUrl}/auth/signup`, inputData)
+
         setErrors({});
     };
 
