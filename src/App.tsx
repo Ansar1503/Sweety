@@ -1,9 +1,7 @@
-import Login from "@/features/auth/components/Login"
+import { Outlet } from "react-router-dom"
 function App() {
   return (
-    <>
-      <Login />
-    </>
+    <Outlet />
   )
 }
 

@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import "./Login.css"
 import { loginSchema } from "../schemas/LoginSchema";
+import { Link } from "react-router-dom";
 
 type LoginInputsError = {
     email: string,
@@ -131,9 +132,9 @@ function Login() {
                 <footer className="login-footer">
                     <p>
                         Don't have an account?{" "}
-                        <a href="/register" className="login-link">
-                            Sign up
-                        </a>
+                        <Link to="/auth/signup" className="login-link">
+                            Sign up 
+                        </Link>
                     </p>
                 </footer>
             </section>

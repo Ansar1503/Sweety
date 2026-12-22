@@ -4,6 +4,7 @@ import {
     type SignupInputs
 } from "../schemas/SignupSchema";
 import "./Login.css";
+import { Link } from "react-router-dom";
 
 type SignupInputsError = Partial<
     Record<keyof SignupInputs, string[]>
@@ -30,8 +31,6 @@ function Signup() {
         }
 
         setErrors({});
-
-        // Connect your registration API here.
     };
 
     return (
@@ -201,9 +200,9 @@ function Signup() {
                 <footer className="login-footer">
                     <p>
                         Already have an account?{" "}
-                        <a href="/login" className="login-link">
+                        <Link to="/auth/login" className="login-link">
                             Log in
-                        </a>
+                        </Link>
                     </p>
                 </footer>
 
