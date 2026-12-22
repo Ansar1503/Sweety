@@ -20,16 +20,19 @@ function Signup() {
         e.preventDefault();
 
         const formData = new FormData(e.currentTarget);
-        (formData as any).entries()
-        const inputData = {}
-
+        const inputData = {
+            name:formData.get("name"),
+            email:formData.get("email"),
+            password:formData.get("password"),
+            confirmPassword:formData.get("confirmPassword")
+        }
         const parsedResult = signupSchema.safeParse(inputData);
 
         if (!parsedResult.success) {
             setErrors(parsedResult.error.flatten().fieldErrors);
             return;
         }
-
+        
         setErrors({});
     };
 
