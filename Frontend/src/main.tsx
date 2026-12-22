@@ -1,3 +1,4 @@
+import Dashboard from "./features/readings/Dashboard"
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
@@ -18,6 +19,7 @@ export const router = createBrowserRouter([
         index: true,
         element: <RootRedirect />
       },
+      { path: "dashboard", element: <Dashboard /> },
       ...authRoutes
     ]
   }
