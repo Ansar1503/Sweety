@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import api, { getToken, errorMessage, logout } from "@/shared/service/Axios";
-import ReadingForm, { slots, today, type Reading } from "./ReadingForm";
+import ReadingForm from "./ReadingForm";
+import { slots, today, type Reading } from "./reading";
 import "./Dashboard.css";
 
 type Report = {
