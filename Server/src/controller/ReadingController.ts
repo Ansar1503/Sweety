@@ -43,13 +43,13 @@ export async function saveReading(req: Request, res: Response) {
     const { rows } =
       id === null
         ? await pool.query(
-            "INSERT INTO readings(user_id,date,slot,value) VALUES($1,$2,$3,$4) RETURNING id",
-            params,
-          )
+          "INSERT INTO readings(user_id,date,slot,value) VALUES($1,$2,$3,$4) RETURNING id",
+          params,
+        )
         : await pool.query(
-            "UPDATE readings SET date=$2,slot=$3,value=$4 WHERE user_id=$1 AND id=$5 RETURNING id",
-            [...params, id],
-          );
+          "UPDATE readings SET date=$2,slot=$3,value=$4 WHERE user_id=$1 AND id=$5 RETURNING id",
+          [...params, id],
+        );
     if (!rows.length)
       return res.status(404).json({ message: "Reading not found." });
     res
