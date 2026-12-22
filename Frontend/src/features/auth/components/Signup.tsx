@@ -4,8 +4,9 @@ import {
     type SignupInputs
 } from "../schemas/SignupSchema";
 import "./Login.css";
-import { Link } from "react-router-dom";
-import axiosinstance from "@/shared/service/Axios";
+import axiosinstance, {errorMessage,saveSession} from "@/shared/service/Axios";
+import { Link, useNavigate } from "react-router-dom";
+
 
 type SignupInputsError = Partial<
     Record<keyof SignupInputs, string[]>
@@ -16,8 +17,12 @@ function Signup() {
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
+    const navigate = useNavigate()
+    const [message,setMessage] = useState("")
+    const [busy,setBusy] = useState(false)
     const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+        setMessage("")
 
         const formData = new FormData(e.currentTarget);
         const inputData = {
@@ -32,10 +37,17 @@ function Signup() {
             setErrors(parsedResult.error.flatten().fieldErrors);
             return;
         }
-        const BaseUrl = await import.meta.env.VITE_ServerBaseURL
-        const res = await axiosinstance.post(`${BaseUrl}/auth/signup`, inputData)
-
         setErrors({});
+        setBusy(true)
+        try {
+            const {data} = await axiosinstance.post("/auth/signup", parsedResult.data)
+            saveSession(data)
+            navigate("/dashboard",{replace:true})
+        } catch(error) {
+            setMessage(errorMessage(error))
+        } finally {
+            setBusy(false)
+        }
     };
 
     return (
@@ -193,7 +205,9 @@ function Signup() {
                         )}
                     </div>
 
+                    {message && <p role="alert" className="text-sm text-red-600">{message}</p>}
                     <button
+                        disabled={busy}
                         type="submit"
                         className="login-button"
                     >

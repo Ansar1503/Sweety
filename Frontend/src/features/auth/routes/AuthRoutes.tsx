@@ -17,10 +17,6 @@ export const authRoutes: RouteObject[] = [
                 path: "signup",
                 element: <Signup />
             },
-            {
-                path: "forgot-password",
-                element: <></>
-            }
         ]
     }
 ];

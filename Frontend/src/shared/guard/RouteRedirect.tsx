@@ -1,7 +1,8 @@
+import { getToken } from "@/shared/service/Axios"
 import { Navigate } from "react-router-dom";
 
 function RootRedirect() {
-    const isAuthenticated = false;
+    const isAuthenticated = !!getToken();
 
     return isAuthenticated
         ? <Navigate to="/dashboard" replace />
